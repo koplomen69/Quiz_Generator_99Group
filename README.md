@@ -1,5 +1,7 @@
 # 99.co Employee Property Quiz Builder
 
+[Open the live app](https://property-quiz-builder.vercel.app)
+
 An AI-powered quiz generation system that creates **bilingual (English / Bahasa Indonesia)** multiple-choice quizzes on property industry topics for 99 Group employees — e.g. *"Top skills of a property agent in 2025"* or *"Property Market updates in Jakarta"*.
 
 Built with Next.js + an **OpenAI-compatible LLM API**. Two free providers are supported and switchable via env vars:
