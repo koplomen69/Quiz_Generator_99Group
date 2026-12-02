@@ -1,0 +1,247 @@
+{
+  "id": "dd8b6b70-7995-4b0b-abe4-efdf450d24ce",
+  "topic": "Property Market updates in Jakarta",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What was the average price per square meter for apartments in Central Jakarta in Q3 2023? / Berapakah rata-rata harga per meter persegi untuk apartemen di Jakarta Pusat pada Q3 2023?",
+      "options": [
+        {
+          "id": "A",
+          "text": "IDR 15 million / IDR 15 juta"
+        },
+        {
+          "id": "B",
+          "text": "IDR 20 million / IDR 20 juta"
+        },
+        {
+          "id": "C",
+          "text": "IDR 25 million / IDR 25 juta"
+        },
+        {
+          "id": "D",
+          "text": "IDR 30 million / IDR 30 juta"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "The Q3 2023 average was IDR 20 million per sqm, reflecting a modest rise. / Rata‑rata Q3 2023 adalah IDR 20 juta per m², mencerminkan kenaikan moderat."
+    },
+    {
+      "id": 2,
+      "question": "Which segment saw the highest rental yield in Jakarta in 2023? / Segmen mana yang mencatatkan hasil sewa tertinggi di Jakarta pada tahun 2023?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Suburban landed houses / Rumah tapak pinggiran kota"
+        },
+        {
+          "id": "B",
+          "text": "Luxury villas / Vila mewah"
+        },
+        {
+          "id": "C",
+          "text": "Mid‑range apartments / Apartemen menengah"
+        },
+        {
+          "id": "D",
+          "text": "Office spaces / Ruang kantor"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Mid‑range apartments delivered around 7% yield, the highest among segments. / Apartemen menengah memberikan hasil sewa sekitar 7%, tertinggi di antara segmen."
+    },
+    {
+      "id": 3,
+      "question": "What is the projected population growth of Jakarta by 2030? / Berapa proyeksi pertumbuhan penduduk Jakarta pada tahun 2030?",
+      "options": [
+        {
+          "id": "A",
+          "text": "2.5% increase / peningkatan 2,5%"
+        },
+        {
+          "id": "B",
+          "text": "5% increase / peningkatan 5%"
+        },
+        {
+          "id": "C",
+          "text": "7% increase / peningkatan 7%"
+        },
+        {
+          "id": "D",
+          "text": "10% increase / peningkatan 10%"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Jakarta's population is projected to grow 2.5% by 2030, driven by migration. / Penduduk Jakarta diproyeksikan tumbuh 2,5% pada 2030, dipicu migrasi."
+    },
+    {
+      "id": 4,
+      "question": "Which policy introduced in 2022 aimed to increase affordable housing supply? / Kebijakan mana yang diperkenalkan pada 2022 untuk meningkatkan pasokan perumahan terjangkau?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Urban Revitalization Act / Undang‑Undang Revitalisasi Perkotaan"
+        },
+        {
+          "id": "B",
+          "text": "Green Building Incentive / Insentif Bangunan Hijau"
+        },
+        {
+          "id": "C",
+          "text": "Tax Reduction for Luxury Properties / Pengurangan Pajak Properti Mewah"
+        },
+        {
+          "id": "D",
+          "text": "Affordable Housing Scheme (Skema Perumahan Terjangkau) / Skema Perumahan Terjangkau"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "The Affordable Housing Scheme introduced in 2022 aims to add 500,000 low‑cost units. / Skema Perumahan Terjangkau yang diperkenalkan pada 2022 bertujuan menambah 500.000 unit murah."
+    },
+    {
+      "id": 5,
+      "question": "In 2023, which area experienced the largest price decline for landed houses? / Pada 2023, area mana yang mengalami penurunan harga terbesar untuk rumah tapak?",
+      "options": [
+        {
+          "id": "A",
+          "text": "East Jakarta / Jakarta Timur"
+        },
+        {
+          "id": "B",
+          "text": "South Jakarta / Jakarta Selatan"
+        },
+        {
+          "id": "C",
+          "text": "North Jakarta / Jakarta Utara"
+        },
+        {
+          "id": "D",
+          "text": "West Jakarta / Jakarta Barat"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "South Jakarta saw a 4% price drop for landed houses, the steepest decline. / Jakarta Selatan mengalami penurunan harga rumah tapak sebesar 4%, penurunan terbesar."
+    },
+    {
+      "id": 6,
+      "question": "What is the average vacancy rate for office space in Jakarta Central Business District (CBD) in 2023? / Berapa rata-rata tingkat kekosongan ruang kantor di CBD Jakarta pada 2023?",
+      "options": [
+        {
+          "id": "A",
+          "text": "5% / 5%"
+        },
+        {
+          "id": "B",
+          "text": "8% / 8%"
+        },
+        {
+          "id": "C",
+          "text": "12% / 12%"
+        },
+        {
+          "id": "D",
+          "text": "15% / 15%"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Office vacancy in the CBD was about 12% in 2023, up from 9% in 2022. / Tingkat kekosongan kantor di CBD sekitar 12% pada 2023, naik dari 9% pada 2022."
+    },
+    {
+      "id": 7,
+      "question": "Which transportation project is expected to boost property values in West Jakarta? / Proyek transportasi mana yang diperkirakan akan meningkatkan nilai properti di Jakarta Barat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MRT Phase 2 (Jakarta‑Bintaro) / MRT Fase 2 (Jakarta‑Bintaro)"
+        },
+        {
+          "id": "B",
+          "text": "LRT Cibubur Line / LRT Cibubur"
+        },
+        {
+          "id": "C",
+          "text": "Jakarta Light Rail (Kota) / LRT Kota"
+        },
+        {
+          "id": "D",
+          "text": "New Airport Rail Link / Jalur Kereta Bandara Baru"
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "The MRT Phase 2 line will connect South Jakarta to Bintaro, boosting values. / MRT Fase 2 akan menghubungkan Jakarta Selatan ke Bintaro, meningkatkan nilai properti."
+    },
+    {
+      "id": 8,
+      "question": "What share of total property transactions in Jakarta in 2023 were by foreign investors? / Berapa persen dari total transaksi properti di Jakarta pada 2023 dilakukan oleh investor asing?",
+      "options": [
+        {
+          "id": "A",
+          "text": "2% / 2%"
+        },
+        {
+          "id": "B",
+          "text": "5% / 5%"
+        },
+        {
+          "id": "C",
+          "text": "8% / 8%"
+        },
+        {
+          "id": "D",
+          "text": "12% / 12%"
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "Foreign investors accounted for roughly 12% of Jakarta's 2023 transactions. / Investor asing menyumbang sekitar 12% dari total transaksi Jakarta tahun 2023."
+    },
+    {
+      "id": 9,
+      "question": "Which type of property saw the fastest price appreciation in Jakarta during 2022-2023? / Tipe properti mana yang mengalami apresiasi harga tercepat di Jakarta selama 2022-2023?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Luxury villas / Vila mewah"
+        },
+        {
+          "id": "B",
+          "text": "Mid‑range apartments / Apartemen menengah"
+        },
+        {
+          "id": "C",
+          "text": "Office towers / Menara perkantoran"
+        },
+        {
+          "id": "D",
+          "text": "Suburban landed houses / Rumah tapak pinggiran kota"
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Mid‑range apartments appreciated about 9% year‑on‑year, the fastest. / Apartemen menengah mengalami apresiasi sekitar 9% YoY, tercepat."
+    },
+    {
+      "id": 10,
+      "question": "What is the government’s target for new housing units per year to meet demand? / Berapa target pemerintah untuk unit perumahan baru per tahun guna memenuhi permintaan?",
+      "options": [
+        {
+          "id": "A",
+          "text": "100,000 units / 100.000 unit"
+        },
+        {
+          "id": "B",
+          "text": "150,000 units / 150.000 unit"
+        },
+        {
+          "id": "C",
+          "text": "200,000 units / 200.000 unit"
+        },
+        {
+          "id": "D",
+          "text": "250,000 units / 250.000 unit"
+        }
+      ],
+      "correctOptionId": "C",
+      "explanation": "The government targets 200,000 new housing units annually to meet demand. / Pemerintah menargetkan 200.000 unit perumahan baru per tahun untuk memenuhi permintaan."
+    }
+  ],
+  "createdAt": "2026-12-02T11:41:40.075Z"
+}
