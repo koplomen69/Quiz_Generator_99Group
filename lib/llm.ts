@@ -67,10 +67,10 @@ Generate a ${count}-question multiple-choice quiz for 99 Group employees on the 
 The audience is Indonesian property industry professionals (agents, customer service, marketing).
 
 STRICT REQUIREMENTS:
-1. Every question MUST be bilingual: English AND Bahasa Indonesia, formatted as "English text / Teks Bahasa Indonesia".
-2. Each question has exactly 4 options labeled A, B, C, D, each also bilingual in the same "English / Indonesia" format.
+1. Every question must have BOTH an English version and a Bahasa Indonesia version as SEPARATE fields (questionEn and questionId).
+2. Each question has exactly 4 options labeled A, B, C, D. Each option has a separate English text (textEn) and Bahasa Indonesia text (textId).
 3. Exactly ONE correct option per question.
-4. Include a short bilingual explanation for each question ("English / Indonesia"), 1-2 sentences.
+4. Include a short explanation for each question as separate English (explanationEn) and Bahasa Indonesia (explanationId) fields, 1-2 sentences each.
 5. Difficulty should be appropriate for property industry employees.
 6. Do NOT number the questions inside the text.
 
@@ -78,15 +78,17 @@ Return ONLY a valid JSON object with this exact structure (no markdown, no code 
 {
   "questions": [
     {
-      "question": "English question? / Pertanyaan Bahasa Indonesia?",
+      "questionEn": "English question?",
+      "questionId": "Pertanyaan Bahasa Indonesia?",
       "options": [
-        { "id": "A", "text": "English option / Opsi Bahasa Indonesia" },
-        { "id": "B", "text": "English option / Opsi Bahasa Indonesia" },
-        { "id": "C", "text": "English option / Opsi Bahasa Indonesia" },
-        { "id": "D", "text": "English option / Opsi Bahasa Indonesia" }
+        { "id": "A", "textEn": "English option", "textId": "Opsi Bahasa Indonesia" },
+        { "id": "B", "textEn": "English option", "textId": "Opsi Bahasa Indonesia" },
+        { "id": "C", "textEn": "English option", "textId": "Opsi Bahasa Indonesia" },
+        { "id": "D", "textEn": "English option", "textId": "Opsi Bahasa Indonesia" }
       ],
       "correctOptionId": "A",
-      "explanation": "English explanation / Penjelasan Bahasa Indonesia"
+      "explanationEn": "English explanation",
+      "explanationId": "Penjelasan Bahasa Indonesia"
     }
   ]
 }`;
@@ -111,13 +113,16 @@ function parseQuestions(raw: unknown, topic: string): Quiz {
     const correct = q.correctOptionId || options[0]?.id || "A";
     return {
       id: i + 1,
-      question: String(q.question || ""),
+      questionEn: String(q.questionEn || q.question || ""),
+      questionId: String(q.questionId || q.question || ""),
       options: options.map((o: any) => ({
         id: String(o.id),
-        text: String(o.text || ""),
+        textEn: String(o.textEn ?? o.text ?? ""),
+        textId: String(o.textId ?? o.text ?? ""),
       })),
       correctOptionId: String(correct),
-      explanation: q.explanation ? String(q.explanation) : undefined,
+      explanationEn: q.explanationEn ? String(q.explanationEn) : undefined,
+      explanationId: q.explanationId ? String(q.explanationId) : undefined,
     };
   });
 

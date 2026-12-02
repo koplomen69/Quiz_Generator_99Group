@@ -41,6 +41,17 @@ function writeJson(file: string, data: unknown) {
   fs.writeFileSync(file, JSON.stringify(data, null, 2));
 }
 
+// Quizzes saved before the bilingual split have `question`/`text` fields
+// instead of questionEn/questionId — treat them as invalid.
+function isValidQuiz(q: any): q is Quiz {
+  return (
+    q &&
+    Array.isArray(q.questions) &&
+    q.questions.length > 0 &&
+    typeof q.questions[0].questionEn === "string"
+  );
+}
+
 export async function listQuizzes(): Promise<Quiz[]> {
   const sql = await getDatabase();
   if (sql) {
@@ -49,11 +60,15 @@ export async function listQuizzes(): Promise<Quiz[]> {
       WHERE kind = 'quiz'
       ORDER BY created_at DESC
     `;
-    return rows.map((row) => row.data as Quiz);
+    return rows
+      .map((row) => row.data as Quiz)
+      .filter(isValidQuiz);
   }
 
   const quizzes = readJson<Quiz[]>(QUIZZES_FILE, []);
-  return quizzes.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return quizzes
+    .filter(isValidQuiz)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export async function getQuiz(id: string): Promise<Quiz | undefined> {
@@ -64,10 +79,12 @@ export async function getQuiz(id: string): Promise<Quiz | undefined> {
       WHERE kind = 'quiz' AND id = ${id}
       LIMIT 1
     `;
-    return rows[0]?.data as Quiz | undefined;
+    const quiz = rows[0]?.data as Quiz | undefined;
+    return quiz && isValidQuiz(quiz) ? quiz : undefined;
   }
 
-  return readJson<Quiz[]>(QUIZZES_FILE, []).find((q) => q.id === id);
+  const quiz = readJson<Quiz[]>(QUIZZES_FILE, []).find((q) => q.id === id);
+  return quiz && isValidQuiz(quiz) ? quiz : undefined;
 }
 
 export async function saveQuiz(quiz: Quiz): Promise<Quiz> {

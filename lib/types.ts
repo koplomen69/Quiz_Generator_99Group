@@ -1,14 +1,17 @@
 export interface QuestionOption {
   id: string; // "A" | "B" | "C" | "D"
-  text: string; // bilingual: "English / Bahasa Indonesia"
+  textEn: string;
+  textId: string; // Bahasa Indonesia
 }
 
 export interface Question {
   id: number;
-  question: string; // bilingual: "English? / Bahasa Indonesia?"
+  questionEn: string;
+  questionId: string; // Bahasa Indonesia
   options: QuestionOption[];
   correctOptionId: string; // "A" | "B" | "C" | "D"
-  explanation?: string; // bilingual explanation
+  explanationEn?: string;
+  explanationId?: string; // Bahasa Indonesia
 }
 
 export interface Quiz {

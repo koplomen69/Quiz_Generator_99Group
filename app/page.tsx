@@ -19,6 +19,8 @@ type View =
   | { name: "result"; quiz: Quiz; result: QuizResult }
   | { name: "history" };
 
+type Lang = "en" | "id" | "both";
+
 interface QuizSummary {
   id: string;
   topic: string;
@@ -33,6 +35,16 @@ export default function Home() {
   const [results, setResults] = useState<QuizResult[]>([]);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [error, setError] = useState<string | null>(null);
+  const [lang, setLang] = useState<Lang>("both");
+
+  const pick = useCallback(
+    (en?: string, id?: string) => {
+      if (lang === "en") return en || id || "";
+      if (lang === "id") return id || en || "";
+      return [en, id].filter(Boolean).join(" / ");
+    },
+    [lang]
+  );
 
   const loadLists = useCallback(async () => {
     try {
@@ -122,7 +134,7 @@ export default function Home() {
       </header>
       <p className="subtitle">
         Generate bilingual (English / Bahasa Indonesia) quizzes on property
-        industry topics for 99 Group employees — powered by NVIDIA NIM.
+        industry topics for 99 Group employees — powered by AI (Groq / NVIDIA NIM).
       </p>
 
       {view.name === "home" && (
@@ -229,6 +241,24 @@ export default function Home() {
             </div>
           </div>
 
+          <div className="lang-toggle">
+            {(
+              [
+                ["en", "English"],
+                ["id", "Indonesia"],
+                ["both", "Both"],
+              ] as [Lang, string][]
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                className={`lang-btn ${lang === value ? "active" : ""}`}
+                onClick={() => setLang(value)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
           {view.name === "result" ? (
             <>
               <div className="result-score">
@@ -242,7 +272,9 @@ export default function Home() {
                 return (
                   <div className="question" key={q.id}>
                     <div className="q-num">QUESTION {i + 1}</div>
-                    <div className="q-text">{q.question}</div>
+                    <div className="q-text">
+                      {pick(q.questionEn, q.questionId)}
+                    </div>
                     <div className="options">
                       {q.options.map((o) => {
                         let cls = "option";
@@ -251,13 +283,15 @@ export default function Home() {
                         return (
                           <div className={cls} key={o.id}>
                             <span className="opt-letter">{o.id}</span>
-                            <span>{o.text}</span>
+                            <span>{pick(o.textEn, o.textId)}</span>
                           </div>
                         );
                       })}
                     </div>
-                    {q.explanation && (
-                      <div className="explanation">{q.explanation}</div>
+                    {(q.explanationEn || q.explanationId) && (
+                      <div className="explanation">
+                        {pick(q.explanationEn, q.explanationId)}
+                      </div>
                     )}
                   </div>
                 );
@@ -268,7 +302,9 @@ export default function Home() {
               {view.quiz.questions.map((q, i) => (
                 <div className="question" key={q.id}>
                   <div className="q-num">QUESTION {i + 1}</div>
-                  <div className="q-text">{q.question}</div>
+                  <div className="q-text">
+                    {pick(q.questionEn, q.questionId)}
+                  </div>
                   <div className="options">
                     {q.options.map((o) => (
                       <button
@@ -281,7 +317,7 @@ export default function Home() {
                         }
                       >
                         <span className="opt-letter">{o.id}</span>
-                        <span>{o.text}</span>
+                        <span>{pick(o.textEn, o.textId)}</span>
                       </button>
                     ))}
                   </div>
