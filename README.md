@@ -11,7 +11,7 @@ Built with Next.js + an **OpenAI-compatible LLM API**. Two free providers are su
 
 - Topic → LLM-generated quiz with **bilingual questions, options, and explanations**
 - Interactive quiz player with instant scoring and per-question answer review
-- Quiz history + recent attempt scores persisted locally
+- Quiz history + recent attempt scores persisted locally or in Neon Postgres
 - Provider, model, question count, and base URL all configurable via env vars
 - Sample generated output in `samples/`
 
@@ -47,6 +47,13 @@ Built with Next.js + an **OpenAI-compatible LLM API**. Two free providers are su
 
    Open http://localhost:3000
 
+## Deploy to Vercel
+
+Connect this GitHub repository to Vercel, then add `GROQ_API_KEY` and
+`DATABASE_URL` in the project's Environment Variables. Get `DATABASE_URL`
+from a Neon Postgres database; the app creates its table automatically.
+Keep API keys in Vercel's settings, not in Git.
+
 ## How it works
 
 ```
@@ -55,9 +62,9 @@ User enters topic
       → lib/llm.ts builds a strict bilingual JSON prompt
       → Groq / NVIDIA NIM (OpenAI-compatible chat completions) returns questions
       → response is parsed/validated into typed Question[]
-      → saved to data/quizzes.json
+      → saved to data/quizzes.json locally or Neon Postgres on Vercel
    → UI renders interactive quiz player
-   → Submit → POST /api/quiz/[id] scores answers, saves to data/results.json
+   → Submit → POST /api/quiz/[id] scores answers and saves the result
 ```
 
 ## Project structure
@@ -71,7 +78,7 @@ app/
   api/results/route.ts   # GET: list quiz attempts
 lib/
   llm.ts                 # provider-aware LLM client + prompt + response parsing
-  store.ts               # JSON-file persistence (data/)
+  store.ts               # JSON locally; Neon Postgres on Vercel
   types.ts               # Quiz / Question / QuizResult types
 data/                   # runtime storage (gitignored)
 samples/                # example generated quiz output
@@ -79,7 +86,7 @@ samples/                # example generated quiz output
 
 ## Notes / what could be improved
 
-- Storage is a JSON file — fine for a demo; swap `lib/store.ts` for Postgres/Supabase for production.
+- Local storage uses JSON files; Vercel requires Neon Postgres via `DATABASE_URL`.
 - No auth — quizzes are visible to anyone who can reach the app.
 - Generation relies on the model returning clean JSON; a retry/fallback parse handles most cases but a JSON-schema-constrained model would be more robust.
 - NVIDIA NIM free-tier models are reasoning-heavy (~2 min for a 10-question quiz); Groq's gpt-oss-120b is much faster for this workload.

@@ -3,7 +3,7 @@ import { listResults } from "@/lib/store";
 
 export async function GET() {
   try {
-    return NextResponse.json({ results: listResults() });
+    return NextResponse.json({ results: await listResults() });
   } catch (err: any) {
     return NextResponse.json(
       { error: err?.message || "Failed to list results" },

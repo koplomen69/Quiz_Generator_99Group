@@ -16,13 +16,16 @@ export async function POST(req: NextRequest) {
     }
 
     const quiz = await generateQuiz(topic);
-    saveQuiz(quiz);
+    await saveQuiz(quiz);
     return NextResponse.json(quiz);
   } catch (err: any) {
     console.error("Quiz generation failed:", err);
     const message =
-      err?.message || "Failed to generate quiz. Check your NVIDIA_API_KEY.";
-    const status = message.includes("NVIDIA_API_KEY") ? 500 : 502;
+      err?.message || "Failed to generate quiz. Check your provider API key.";
+    const status =
+      message.includes("API_KEY") || message.includes("DATABASE_URL")
+        ? 500
+        : 502;
     return NextResponse.json({ error: message }, { status });
   }
 }

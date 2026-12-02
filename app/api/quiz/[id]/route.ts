@@ -7,7 +7,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const quiz = getQuiz(id);
+  const quiz = await getQuiz(id);
   if (!quiz) {
     return NextResponse.json({ error: "Quiz not found" }, { status: 404 });
   }
@@ -19,7 +19,7 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const quiz = getQuiz(id);
+  const quiz = await getQuiz(id);
   if (!quiz) {
     return NextResponse.json({ error: "Quiz not found" }, { status: 404 });
   }
@@ -39,6 +39,6 @@ export async function POST(
     total: quiz.questions.length,
     completedAt: new Date().toISOString(),
   };
-  saveResult(result);
+  await saveResult(result);
   return NextResponse.json(result);
 }

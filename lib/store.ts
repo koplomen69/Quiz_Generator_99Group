@@ -1,10 +1,31 @@
 import fs from "fs";
 import path from "path";
+import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import type { Quiz, QuizResult } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const QUIZZES_FILE = path.join(DATA_DIR, "quizzes.json");
 const RESULTS_FILE = path.join(DATA_DIR, "results.json");
+let database: NeonQueryFunction<false, false> | undefined;
+
+async function getDatabase() {
+  const url = process.env.DATABASE_URL;
+  if (!url) {
+    if (process.env.VERCEL) {
+      throw new Error("DATABASE_URL must be configured on Vercel.");
+    }
+    return null;
+  }
+
+  database ??= neon(url);
+  await database`CREATE TABLE IF NOT EXISTS quiz_records (
+    id text PRIMARY KEY,
+    kind text NOT NULL,
+    data jsonb NOT NULL,
+    created_at timestamptz NOT NULL
+  )`;
+  return database;
+}
 
 function readJson<T>(file: string, fallback: T): T {
   try {
@@ -20,30 +41,83 @@ function writeJson(file: string, data: unknown) {
   fs.writeFileSync(file, JSON.stringify(data, null, 2));
 }
 
-export function listQuizzes(): Quiz[] {
+export async function listQuizzes(): Promise<Quiz[]> {
+  const sql = await getDatabase();
+  if (sql) {
+    const rows = await sql`
+      SELECT data FROM quiz_records
+      WHERE kind = 'quiz'
+      ORDER BY created_at DESC
+    `;
+    return rows.map((row) => row.data as Quiz);
+  }
+
   const quizzes = readJson<Quiz[]>(QUIZZES_FILE, []);
   return quizzes.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-export function getQuiz(id: string): Quiz | undefined {
+export async function getQuiz(id: string): Promise<Quiz | undefined> {
+  const sql = await getDatabase();
+  if (sql) {
+    const rows = await sql`
+      SELECT data FROM quiz_records
+      WHERE kind = 'quiz' AND id = ${id}
+      LIMIT 1
+    `;
+    return rows[0]?.data as Quiz | undefined;
+  }
+
   return readJson<Quiz[]>(QUIZZES_FILE, []).find((q) => q.id === id);
 }
 
-export function saveQuiz(quiz: Quiz): Quiz {
+export async function saveQuiz(quiz: Quiz): Promise<Quiz> {
+  const sql = await getDatabase();
+  if (sql) {
+    await sql`
+      INSERT INTO quiz_records (id, kind, data, created_at)
+      VALUES (${quiz.id}, 'quiz', ${JSON.stringify(quiz)}::jsonb, ${quiz.createdAt})
+    `;
+    return quiz;
+  }
+
   const quizzes = readJson<Quiz[]>(QUIZZES_FILE, []);
   quizzes.push(quiz);
   writeJson(QUIZZES_FILE, quizzes);
   return quiz;
 }
 
-export function saveResult(result: QuizResult): QuizResult {
+export async function saveResult(result: QuizResult): Promise<QuizResult> {
+  const sql = await getDatabase();
+  if (sql) {
+    await sql`
+      INSERT INTO quiz_records (id, kind, data, created_at)
+      VALUES (
+        ${crypto.randomUUID()},
+        'result',
+        ${JSON.stringify(result)}::jsonb,
+        ${result.completedAt}
+      )
+    `;
+    return result;
+  }
+
   const results = readJson<QuizResult[]>(RESULTS_FILE, []);
   results.push(result);
   writeJson(RESULTS_FILE, results);
   return result;
 }
 
-export function listResults(): QuizResult[] {
+export async function listResults(): Promise<QuizResult[]> {
+  const sql = await getDatabase();
+  if (sql) {
+    const rows = await sql`
+      SELECT data FROM quiz_records
+      WHERE kind = 'result'
+      ORDER BY created_at DESC
+    `;
+    return rows.map((row) => row.data as QuizResult);
+  }
+
   return readJson<QuizResult[]>(RESULTS_FILE, []).sort((a, b) =>
     b.completedAt.localeCompare(a.completedAt)
   );

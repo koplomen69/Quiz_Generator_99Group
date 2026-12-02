@@ -3,7 +3,7 @@ import { listQuizzes } from "@/lib/store";
 
 export async function GET() {
   try {
-    const quizzes = listQuizzes().map((q) => ({
+    const quizzes = (await listQuizzes()).map((q) => ({
       id: q.id,
       topic: q.topic,
       questionCount: q.questions.length,
